@@ -895,7 +895,6 @@ function wp_kses_allowed_html( $context = '' ) {
 			return $tags;
 
 		case 'user_description':
-		case 'pre_term_description':
 		case 'pre_user_description':
 			$tags                = $allowedtags;
 			$tags['a']['rel']    = true;
@@ -1769,7 +1768,8 @@ function wp_kses_bad_protocol( $content, $allowed_protocols ) {
 	// Short-circuit if the string starts with `https://` or `http://`. Most common cases.
 	if (
 		( str_starts_with( $content, 'https://' ) && in_array( 'https', $allowed_protocols, true ) ) ||
-		( str_starts_with( $content, 'http://' ) && in_array( 'http', $allowed_protocols, true ) )
+		( str_starts_with( $content, 'http://' ) && in_array( 'http', $allowed_protocols, true ) ) ||
+		( str_starts_with( $content, '#:~:' ) && in_array( '#:~:', $allowed_protocols, true ) )
 	) {
 		return $content;
 	}
